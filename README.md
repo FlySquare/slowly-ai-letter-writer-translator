@@ -33,7 +33,7 @@ The extension works only on `https://web.slowly.app/*` and supports both OpenAI 
 Configure the AI provider, enter your API key, and choose the model you want to use.
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/1.png" alt="Settings screen" width="760" />
+	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/1.png" alt="Settings screen" width="400" />
 </p>
 
 ### 2. Letter Prompt Screen
@@ -41,7 +41,7 @@ Configure the AI provider, enter your API key, and choose the model you want to 
 Define your writing style, tone, and preferred output language from the prompt settings tab.
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/2.png" alt="Letter prompt screen" width="760" />
+	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/2.png" alt="Letter prompt screen" width="400" />
 </p>
 
 ### 3. Compose Toolbar Integration
@@ -49,7 +49,7 @@ Define your writing style, tone, and preferred output language from the prompt s
 The extension injects both the `AI Letter` button and the compose translation button directly into the Slowly writing interface.
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/3.png" alt="Compose toolbar integration" width="760" />
+	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/3.png" alt="Compose toolbar integration" width="560" />
 </p>
 
 ### 4. Translation Modal
@@ -57,7 +57,7 @@ The extension injects both the `AI Letter` button and the compose translation bu
 Choose a target language and translate the current draft using the built-in translation modal.
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/4.png" alt="Translation modal" width="760" />
+	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/4.png" alt="Translation modal" width="560" />
 </p>
 
 ### 5. Read-Mode Translation
@@ -65,7 +65,7 @@ Choose a target language and translate the current draft using the built-in tran
 Translate received letters into any supported language directly from the reading screen using the added translate button.
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/5.png" alt="Read-mode translation button" width="760" />
+	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/5.png" alt="Read-mode translation button" width="560" />
 </p>
 
 ### 6. AI Letter Direction Modal
@@ -73,7 +73,7 @@ Translate received letters into any supported language directly from the reading
 When you click `AI Letter`, the extension opens a modal where you can add extra direction before generating the reply.
 
 <p align="center">
-	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/6.png" alt="AI letter direction modal" width="760" />
+	<img src="https://raw.githubusercontent.com/FlySquare/slowly-ai-letter-writer-translator/refs/heads/main/screenshots/6.png" alt="AI letter direction modal" width="560" />
 </p>
 
 ## How It Works
