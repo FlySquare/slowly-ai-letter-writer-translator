@@ -32,37 +32,49 @@ The extension works only on `https://web.slowly.app/*` and supports both OpenAI 
 
 Configure the AI provider, enter your API key, and choose the model you want to use.
 
-![Settings screen](screenshots/1.png)
+<p align="center">
+	<img src="screenshots/1.png" alt="Settings screen" width="760" />
+</p>
 
 ### 2. Letter Prompt Screen
 
 Define your writing style, tone, and preferred output language from the prompt settings tab.
 
-![Letter prompt screen](screenshots/2.png)
+<p align="center">
+	<img src="screenshots/2.png" alt="Letter prompt screen" width="760" />
+</p>
 
 ### 3. Compose Toolbar Integration
 
 The extension injects both the `AI Letter` button and the compose translation button directly into the Slowly writing interface.
 
-![Compose toolbar integration](screenshots/3.png)
+<p align="center">
+	<img src="screenshots/3.png" alt="Compose toolbar integration" width="760" />
+</p>
 
 ### 4. Translation Modal
 
 Choose a target language and translate the current draft using the built-in translation modal.
 
-![Translation modal](screenshots/4.png)
+<p align="center">
+	<img src="screenshots/4.png" alt="Translation modal" width="760" />
+</p>
 
 ### 5. Read-Mode Translation
 
 Translate received letters into any supported language directly from the reading screen using the added translate button.
 
-![Read-mode translation button](screenshots/5.png)
+<p align="center">
+	<img src="screenshots/5.png" alt="Read-mode translation button" width="760" />
+</p>
 
 ### 6. AI Letter Direction Modal
 
 When you click `AI Letter`, the extension opens a modal where you can add extra direction before generating the reply.
 
-![AI letter direction modal](screenshots/6.png)
+<p align="center">
+	<img src="screenshots/6.png" alt="AI letter direction modal" width="760" />
+</p>
 
 ## How It Works
 

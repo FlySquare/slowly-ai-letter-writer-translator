@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slowly AI Letter Writer & Translator</title>
+  <meta
+    name="description"
+    content="AI-powered Chrome extension for Slowly Web with AI letter generation, draft translation, and read-mode letter translation."
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#091d3d',
+            brandBlueSoft: '#1d4f91',
+            brandYellow: '#ffc300',
+            brandYellowSoft: '#ffcf33',
+            brandCream: '#fffaf0',
+            brandBorder: '#f2deb0',
+            brandMuted: '#6d5a21',
+          },
+          boxShadow: {
+            glow: '0 24px 80px rgba(9, 29, 61, 0.10)',
+            card: '0 12px 36px rgba(9, 29, 61, 0.08)',
+          },
+          fontFamily: {
+            sans: ['Open Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-white text-brandBlue antialiased">
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(circle_at_top_left,_rgba(255,207,51,0.38),_transparent_35%),radial-gradient(circle_at_top_right,_rgba(29,79,145,0.12),_transparent_30%),linear-gradient(180deg,_#fffdf6_0%,_#ffffff_72%)]"></div>
+
+    <header class="mx-auto max-w-7xl px-6 pb-6 pt-6 lg:px-8">
+      <nav class="flex items-center justify-between rounded-full border border-brandBorder/70 bg-white/80 px-5 py-3 shadow-card backdrop-blur">
+        <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator" class="flex items-center gap-3">
+          <img src="../icons/main.png" alt="Slowly AI Letter Writer & Translator" class="h-11 w-11 rounded-2xl object-cover shadow-md" />
+          <div>
+            <div class="text-sm font-semibold uppercase tracking-[0.24em] text-brandBlueSoft">Slowly Extension</div>
+            <div class="text-base font-extrabold text-brandBlue">AI Letter Writer & Translator</div>
+          </div>
+        </a>
+        <div class="hidden items-center gap-3 md:flex">
+          <a href="#features" class="text-sm font-semibold text-brandBlue/80 transition hover:text-brandBlueSoft">Features</a>
+          <a href="#screenshots" class="text-sm font-semibold text-brandBlue/80 transition hover:text-brandBlueSoft">Screenshots</a>
+          <a href="#install" class="text-sm font-semibold text-brandBlue/80 transition hover:text-brandBlueSoft">Install</a>
+          <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/releases/tag/v1.0.0" class="rounded-full bg-brandBlue px-4 py-2 text-sm font-semibold text-white transition hover:bg-brandBlueSoft">Latest Release</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="mx-auto max-w-7xl px-6 pb-20 pt-10 lg:px-8 lg:pb-28 lg:pt-14">
+        <div class="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <div class="mb-5 flex flex-wrap gap-3">
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/releases" class="transition hover:opacity-85">
+                <img alt="Release" src="https://img.shields.io/github/v/release/FlySquare/slowly-ai-letter-writer-translator?display_name=tag" />
+              </a>
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/blob/main/LICENSE" class="transition hover:opacity-85">
+                <img alt="License" src="https://img.shields.io/github/license/FlySquare/slowly-ai-letter-writer-translator" />
+              </a>
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/stargazers" class="transition hover:opacity-85">
+                <img alt="Stars" src="https://img.shields.io/github/stars/FlySquare/slowly-ai-letter-writer-translator?style=social" />
+              </a>
+              <a href="https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3" class="transition hover:opacity-85">
+                <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome%20Extension-MV3-4285F4" />
+              </a>
+            </div>
+            <div class="inline-flex items-center rounded-full border border-brandBorder bg-brandYellow/20 px-4 py-2 text-sm font-semibold text-brandBlue">
+              Write better letters. Translate instantly. Stay inside Slowly.
+            </div>
+            <h1 class="mt-6 max-w-4xl text-5xl font-extrabold leading-tight tracking-tight text-brandBlue md:text-6xl">
+              A polished AI writing and translation layer for Slowly Web.
+            </h1>
+            <p class="mt-6 max-w-2xl text-lg leading-8 text-brandBlue/75">
+              Slowly AI Letter Writer & Translator is a Manifest V3 Chrome extension that brings AI-assisted letter drafting, prompt-driven writing style control, compose translation, and read-mode letter translation directly into the Slowly interface.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator" class="rounded-full bg-brandBlue px-6 py-3 text-base font-bold text-white shadow-glow transition hover:bg-brandBlueSoft">View on GitHub</a>
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/releases/tag/v1.0.0" class="rounded-full border border-brandBorder bg-white px-6 py-3 text-base font-bold text-brandBlue transition hover:border-brandYellow hover:text-brandBlueSoft">Download v1.0.0</a>
+              <a href="#install" class="rounded-full border border-brandBlue/10 bg-brandCream px-6 py-3 text-base font-bold text-brandBlue transition hover:bg-brandYellow/20">Installation Guide</a>
+            </div>
+            <div class="mt-10 grid gap-4 sm:grid-cols-3">
+              <div class="rounded-3xl border border-brandBorder/70 bg-white p-5 shadow-card">
+                <div class="text-3xl font-extrabold text-brandBlue">2</div>
+                <div class="mt-2 text-sm font-semibold text-brandBlue/80">AI providers</div>
+                <p class="mt-2 text-sm leading-6 text-brandBlue/65">OpenAI and Gemini support with your own API key and selected model.</p>
+              </div>
+              <div class="rounded-3xl border border-brandBorder/70 bg-white p-5 shadow-card">
+                <div class="text-3xl font-extrabold text-brandBlue">6</div>
+                <div class="mt-2 text-sm font-semibold text-brandBlue/80">Showcase screens</div>
+                <p class="mt-2 text-sm leading-6 text-brandBlue/65">Detailed screenshots for settings, prompts, compose tools, and translation flow.</p>
+              </div>
+              <div class="rounded-3xl border border-brandBorder/70 bg-white p-5 shadow-card">
+                <div class="text-3xl font-extrabold text-brandBlue">MV3</div>
+                <div class="mt-2 text-sm font-semibold text-brandBlue/80">Chrome ready</div>
+                <p class="mt-2 text-sm leading-6 text-brandBlue/65">Load it unpacked in Chrome and start using it directly on Slowly Web.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="absolute -left-10 top-10 h-40 w-40 rounded-full bg-brandYellow/30 blur-3xl"></div>
+            <div class="absolute -right-8 bottom-8 h-52 w-52 rounded-full bg-brandBlue/10 blur-3xl"></div>
+            <div class="relative rounded-[32px] border border-brandBorder/70 bg-white p-4 shadow-glow">
+              <img src="../screenshots/3.png" alt="Compose toolbar integration" class="w-full rounded-[24px] border border-brandBorder/80 object-cover" />
+              <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-2xl bg-brandCream p-4">
+                  <div class="text-sm font-bold text-brandBlue">AI Letter</div>
+                  <p class="mt-1 text-sm leading-6 text-brandBlue/70">Generate a context-aware reply draft directly where you write.</p>
+                </div>
+                <div class="rounded-2xl bg-brandBlue p-4 text-white">
+                  <div class="text-sm font-bold">Translate</div>
+                  <p class="mt-1 text-sm leading-6 text-white/80">Translate drafts and incoming letters without leaving Slowly.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="mx-auto max-w-7xl px-6 py-8 lg:px-8">
+        <div class="mb-8 max-w-2xl">
+          <div class="text-sm font-bold uppercase tracking-[0.24em] text-brandBlueSoft">Features</div>
+          <h2 class="mt-3 text-3xl font-extrabold text-brandBlue md:text-4xl">Everything important is embedded into the Slowly workflow.</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <article class="rounded-[28px] border border-brandBorder/70 bg-white p-6 shadow-card">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandYellow text-xl font-extrabold text-brandBlue">01</div>
+            <h3 class="text-lg font-bold text-brandBlue">AI-assisted replies</h3>
+            <p class="mt-3 text-sm leading-7 text-brandBlue/70">Generate full letters from the compose screen with extra direction, tone control, and conversation context.</p>
+          </article>
+          <article class="rounded-[28px] border border-brandBorder/70 bg-white p-6 shadow-card">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandBlue text-xl font-extrabold text-white">02</div>
+            <h3 class="text-lg font-bold text-brandBlue">Prompt-driven style</h3>
+            <p class="mt-3 text-sm leading-7 text-brandBlue/70">Save a reusable letter style prompt to shape personality, warmth, tone, and language output.</p>
+          </article>
+          <article class="rounded-[28px] border border-brandBorder/70 bg-white p-6 shadow-card">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandYellowSoft text-xl font-extrabold text-brandBlue">03</div>
+            <h3 class="text-lg font-bold text-brandBlue">Compose translation</h3>
+            <p class="mt-3 text-sm leading-7 text-brandBlue/70">Translate your current draft into another language from an in-page modal without breaking the writing flow.</p>
+          </article>
+          <article class="rounded-[28px] border border-brandBorder/70 bg-white p-6 shadow-card">
+            <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brandCream text-xl font-extrabold text-brandBlue ring-1 ring-brandBorder">04</div>
+            <h3 class="text-lg font-bold text-brandBlue">Read-mode translation</h3>
+            <p class="mt-3 text-sm leading-7 text-brandBlue/70">Translate received letters in place from the reader UI and switch the visible text to the translated version.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+        <div class="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+          <div class="rounded-[32px] bg-brandBlue px-8 py-10 text-white shadow-glow">
+            <div class="text-sm font-bold uppercase tracking-[0.24em] text-brandYellow">Why this project</div>
+            <h2 class="mt-3 text-3xl font-extrabold">Built for real Slowly conversations, not generic text boxes.</h2>
+            <p class="mt-5 text-base leading-8 text-white/80">The extension does more than call an AI API. It watches the Slowly SPA lifecycle, injects controls where they belong, intercepts conversation history from Slowly's own API responses, and keeps the experience inside the interface people already use.</p>
+            <ul class="mt-8 space-y-4 text-sm leading-7 text-white/85">
+              <li>Manifest V3 architecture with popup, background worker, content script, and MAIN-world interceptor</li>
+              <li>OpenAI and Gemini support with local Chrome storage for settings</li>
+              <li>Prompt, language, and model configuration from the extension popup</li>
+              <li>Detailed README, screenshots, release tags, and GitHub release publishing</li>
+            </ul>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div class="rounded-[32px] border border-brandBorder/70 bg-white p-4 shadow-card">
+              <img src="../screenshots/1.png" alt="Settings screen" class="w-full rounded-[22px] border border-brandBorder/80" />
+              <div class="px-2 pb-2 pt-4">
+                <div class="text-sm font-bold text-brandBlue">Settings UI</div>
+                <p class="mt-2 text-sm leading-6 text-brandBlue/70">Provider selection, API key input, and model picker in a compact popup interface.</p>
+              </div>
+            </div>
+            <div class="rounded-[32px] border border-brandBorder/70 bg-white p-4 shadow-card">
+              <img src="../screenshots/2.png" alt="Letter prompt screen" class="w-full rounded-[22px] border border-brandBorder/80" />
+              <div class="px-2 pb-2 pt-4">
+                <div class="text-sm font-bold text-brandBlue">Prompt control</div>
+                <p class="mt-2 text-sm leading-6 text-brandBlue/70">Style instructions and language preference settings for better personalized letters.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenshots" class="mx-auto max-w-7xl px-6 py-10 lg:px-8">
+        <div class="mb-8 max-w-2xl">
+          <div class="text-sm font-bold uppercase tracking-[0.24em] text-brandBlueSoft">Screenshots</div>
+          <h2 class="mt-3 text-3xl font-extrabold text-brandBlue md:text-4xl">A quick visual walkthrough of the extension.</h2>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <article class="overflow-hidden rounded-[30px] border border-brandBorder/70 bg-white shadow-card">
+            <img src="../screenshots/1.png" alt="Settings screen" class="h-60 w-full object-cover object-top" />
+            <div class="p-5">
+              <h3 class="font-bold text-brandBlue">Settings screen</h3>
+              <p class="mt-2 text-sm leading-6 text-brandBlue/70">Manage provider choice, API credentials, and model selection.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-[30px] border border-brandBorder/70 bg-white shadow-card">
+            <img src="../screenshots/2.png" alt="Letter prompt screen" class="h-60 w-full object-cover object-top" />
+            <div class="p-5">
+              <h3 class="font-bold text-brandBlue">Letter prompt</h3>
+              <p class="mt-2 text-sm leading-6 text-brandBlue/70">Control writing style, personality, and preferred language behavior.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-[30px] border border-brandBorder/70 bg-white shadow-card">
+            <img src="../screenshots/3.png" alt="Compose toolbar integration" class="h-60 w-full object-cover object-top" />
+            <div class="p-5">
+              <h3 class="font-bold text-brandBlue">Compose tools</h3>
+              <p class="mt-2 text-sm leading-6 text-brandBlue/70">AI Letter and translate controls appear directly in the Slowly editor toolbar.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-[30px] border border-brandBorder/70 bg-white shadow-card">
+            <img src="../screenshots/4.png" alt="Translation modal" class="h-60 w-full object-cover object-top" />
+            <div class="p-5">
+              <h3 class="font-bold text-brandBlue">Translation modal</h3>
+              <p class="mt-2 text-sm leading-6 text-brandBlue/70">Pick the target language and translate the draft with one focused modal flow.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-[30px] border border-brandBorder/70 bg-white shadow-card">
+            <img src="../screenshots/5.png" alt="Read-mode translation" class="h-60 w-full object-cover object-top" />
+            <div class="p-5">
+              <h3 class="font-bold text-brandBlue">Read-mode translation</h3>
+              <p class="mt-2 text-sm leading-6 text-brandBlue/70">Translate received letters directly from the reading interface.</p>
+            </div>
+          </article>
+          <article class="overflow-hidden rounded-[30px] border border-brandBorder/70 bg-white shadow-card">
+            <img src="../screenshots/6.png" alt="AI letter modal" class="h-60 w-full object-cover object-top" />
+            <div class="p-5">
+              <h3 class="font-bold text-brandBlue">Direction modal</h3>
+              <p class="mt-2 text-sm leading-6 text-brandBlue/70">Add guidance before generating the next reply letter.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="install" class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <div class="text-sm font-bold uppercase tracking-[0.24em] text-brandBlueSoft">Install</div>
+            <h2 class="mt-3 text-3xl font-extrabold text-brandBlue md:text-4xl">Load it into Chrome in a few minutes.</h2>
+            <p class="mt-4 max-w-xl text-base leading-8 text-brandBlue/70">There is no build step. Clone the repository, enable Developer mode in Chrome, and load the project folder as an unpacked extension.</p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator" class="rounded-full border border-brandBorder bg-white px-5 py-3 text-sm font-bold text-brandBlue transition hover:border-brandYellow">Repository</a>
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/releases/tag/v1.0.0" class="rounded-full border border-brandBorder bg-brandCream px-5 py-3 text-sm font-bold text-brandBlue transition hover:bg-brandYellow/20">Release notes</a>
+              <a href="../README.md" class="rounded-full border border-brandBorder bg-white px-5 py-3 text-sm font-bold text-brandBlue transition hover:border-brandYellow">README</a>
+            </div>
+          </div>
+          <div class="rounded-[32px] border border-brandBorder/70 bg-white p-6 shadow-card">
+            <ol class="space-y-5 text-sm leading-7 text-brandBlue/80">
+              <li><span class="font-bold text-brandBlue">1.</span> Clone or download the repository from GitHub.</li>
+              <li><span class="font-bold text-brandBlue">2.</span> Open <span class="font-semibold">chrome://extensions/</span> in Google Chrome.</li>
+              <li><span class="font-bold text-brandBlue">3.</span> Enable <span class="font-semibold">Developer mode</span>.</li>
+              <li><span class="font-bold text-brandBlue">4.</span> Click <span class="font-semibold">Load unpacked</span>.</li>
+              <li><span class="font-bold text-brandBlue">5.</span> Select the repository folder that contains <span class="font-semibold">manifest.json</span>.</li>
+              <li><span class="font-bold text-brandBlue">6.</span> Open the extension popup and add your OpenAI or Gemini API key, model choice, and letter prompt.</li>
+              <li><span class="font-bold text-brandBlue">7.</span> Visit <span class="font-semibold">https://web.slowly.app/</span> and start using the injected AI Letter and translation features.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="mx-auto max-w-7xl px-6 pb-20 lg:px-8">
+        <div class="rounded-[36px] border border-brandBorder/70 bg-[linear-gradient(135deg,_#091d3d_0%,_#12315e_58%,_#1d4f91_100%)] px-8 py-10 text-white shadow-glow md:px-12 md:py-12">
+          <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <div class="text-sm font-bold uppercase tracking-[0.24em] text-brandYellow">Open source release</div>
+              <h2 class="mt-3 text-3xl font-extrabold">Project links, badges, release notes, and source are all live.</h2>
+              <p class="mt-4 max-w-2xl text-base leading-8 text-white/80">Use this one-page overview as a polished project landing page for GitHub Pages, and route visitors back to the repository, the detailed README, and the published v1.0.0 release.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 lg:justify-end">
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator" class="rounded-full bg-brandYellow px-6 py-3 text-sm font-extrabold text-brandBlue transition hover:bg-brandYellowSoft">GitHub Repo</a>
+              <a href="https://github.com/FlySquare/slowly-ai-letter-writer-translator/releases/tag/v1.0.0" class="rounded-full border border-white/20 px-6 py-3 text-sm font-extrabold text-white transition hover:bg-white/10">Release v1.0.0</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
