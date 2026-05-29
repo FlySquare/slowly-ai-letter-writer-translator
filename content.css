@@ -1,0 +1,506 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --sai-primary: #091d3d;
+  --sai-primary-light: #142d5e;
+  --sai-accent: #4a7fd4;
+  --sai-accent-light: #6b9be8;
+  --sai-bg: #f4f6fb;
+  --sai-white: #ffffff;
+  --sai-border: #dde3f0;
+  --sai-text: #091d3d;
+  --sai-text-secondary: #5a6a85;
+  --sai-text-muted: #8a9bb5;
+  --sai-success: #2ecc71;
+  --sai-error: #e74c3c;
+  --sai-radius: 12px;
+  --sai-radius-sm: 8px;
+  --sai-shadow: 0 8px 32px rgba(9, 29, 61, 0.18);
+  --sai-shadow-btn: 0 4px 16px rgba(9, 29, 61, 0.25);
+}
+
+/* ===== Injected AI Letter button in editor toolbar ===== */
+.sai-ai-letter-btn {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sai-translate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px !important;
+  max-width: 45px !important;
+  min-width: 45px !important;
+  height: 38px;
+  padding: 0;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.sai-translate-btn.sai-disabled,
+.sai-translate-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.sai-ai-letter-btn:hover {
+  background-color: var(--sai-primary) !important;
+  border-color: var(--sai-primary) !important;
+  color: #fff !important;
+}
+
+.sai-translate-btn:hover:not(:disabled) {
+  background-color: var(--sai-primary) !important;
+  border-color: var(--sai-primary) !important;
+  color: #fff !important;
+}
+
+.sai-read-translate-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sai-read-translate-btn:hover {
+  color: var(--sai-primary);
+}
+
+.sai-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--sai-text-secondary);
+  margin-bottom: 6px;
+}
+
+.sai-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--sai-border);
+  border-radius: var(--sai-radius-sm);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  color: var(--sai-text);
+  background: var(--sai-bg);
+  resize: vertical;
+  min-height: 90px;
+  outline: none;
+  line-height: 1.6;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sai-textarea:focus {
+  border-color: var(--sai-accent);
+  box-shadow: 0 0 0 3px rgba(74, 127, 212, 0.12);
+  background: white;
+}
+
+.sai-textarea::placeholder {
+  color: var(--sai-text-muted);
+}
+
+/* Provider badge */
+.sai-provider-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: rgba(9, 29, 61, 0.06);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sai-primary);
+  margin-bottom: 14px;
+}
+
+.sai-provider-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sai-success);
+}
+
+/* Generate button */
+.sai-generate-btn {
+  width: 100%;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--sai-primary) 0%, #1e3f80 100%);
+  color: white;
+  border: none;
+  border-radius: var(--sai-radius-sm);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  box-shadow: var(--sai-shadow-btn);
+  transition: all 0.2s;
+}
+
+.sai-generate-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--sai-primary-light) 0%, var(--sai-accent) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(9, 29, 61, 0.3);
+}
+
+.sai-generate-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sai-generate-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sai-generate-btn.loading .sai-btn-text {
+  display: none;
+}
+
+.sai-generate-btn .sai-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: sai-spin 0.7s linear infinite;
+}
+
+.sai-generate-btn.loading .sai-spinner {
+  display: block;
+}
+
+@keyframes sai-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Result area */
+.sai-result-section {
+  margin-top: 14px;
+  display: none;
+}
+
+.sai-result-section.visible {
+  display: block;
+}
+
+.sai-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.sai-result-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.sai-action-btn {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1.5px solid var(--sai-border);
+  background: white;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sai-text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sai-action-btn:hover {
+  border-color: var(--sai-accent);
+  color: var(--sai-primary);
+}
+
+.sai-action-btn.primary {
+  background: var(--sai-primary);
+  border-color: var(--sai-primary);
+  color: white;
+}
+
+.sai-action-btn.primary:hover {
+  background: var(--sai-primary-light);
+  border-color: var(--sai-primary-light);
+  color: white;
+}
+
+.sai-result-text {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--sai-border);
+  border-radius: var(--sai-radius-sm);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 12px;
+  color: var(--sai-text);
+  background: var(--sai-bg);
+  resize: vertical;
+  min-height: 140px;
+  outline: none;
+  line-height: 1.7;
+  transition: border-color 0.2s;
+}
+
+.sai-result-text:focus {
+  border-color: var(--sai-accent);
+}
+
+/* Error message */
+.sai-error-msg {
+  display: none;
+  padding: 9px 12px;
+  background: rgba(231, 76, 60, 0.08);
+  border: 1px solid rgba(231, 76, 60, 0.2);
+  border-radius: var(--sai-radius-sm);
+  color: var(--sai-error);
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.sai-error-msg.visible {
+  display: block;
+}
+
+/* Not configured warning */
+.sai-not-configured {
+  padding: 20px;
+  text-align: center;
+}
+
+.sai-not-configured p {
+  color: var(--sai-text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sai-not-configured strong {
+  color: var(--sai-primary);
+}
+
+/* Translate modal */
+.sai-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.sai-modal.visible {
+  display: flex;
+}
+
+.sai-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 29, 61, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.sai-modal-card {
+  position: relative;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--sai-white);
+  border-radius: var(--sai-radius);
+  box-shadow: var(--sai-shadow);
+}
+
+.sai-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid var(--sai-border);
+}
+
+.sai-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--sai-text);
+}
+
+.sai-modal-subtitle {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--sai-text-secondary);
+}
+
+.sai-modal-close {
+  border: none;
+  background: transparent;
+  color: var(--sai-text-secondary);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.sai-modal-body {
+  padding: 18px;
+}
+
+.sai-modal-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--sai-text-secondary);
+}
+
+.sai-modal-select,
+.sai-modal-input {
+  width: 100%;
+  border: 1.5px solid var(--sai-border);
+  border-radius: var(--sai-radius-sm);
+  background: var(--sai-bg);
+  color: var(--sai-text);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+
+.sai-modal-select {
+  padding: 10px 12px;
+}
+
+.sai-modal-input {
+  padding: 12px;
+  min-height: 120px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.sai-modal-select:focus,
+.sai-modal-input:focus {
+  border-color: var(--sai-accent);
+  box-shadow: 0 0 0 3px rgba(74, 127, 212, 0.12);
+}
+
+.sai-modal-stage {
+  display: none;
+}
+
+.sai-modal-stage.visible {
+  display: block;
+}
+
+.sai-modal-stage-controls.visible {
+  display: block;
+}
+
+.sai-modal-stage-loading.visible {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.sai-modal-stage-result.visible {
+  display: block;
+}
+
+.sai-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 14px;
+}
+
+.sai-modal-btn {
+  border: none;
+  border-radius: 9999px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sai-modal-btn-primary {
+  background: linear-gradient(135deg, #ffc300 0%, #ffd95c 100%);
+  color: #091d3d;
+  box-shadow: 0 2px 8px rgba(145, 103, 0, 0.24);
+}
+
+.sai-modal-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #ffcf33 0%, #ffb300 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(145, 103, 0, 0.28);
+}
+
+.sai-modal-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(145, 103, 0, 0.22);
+}
+
+.sai-modal-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.sai-modal-error {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--sai-error);
+}
+
+.sai-modal-loader {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(9, 29, 61, 0.15);
+  border-top-color: var(--sai-primary);
+  border-radius: 50%;
+  animation: sai-spin 0.7s linear infinite;
+}
+
+.sai-modal-loading-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sai-text-secondary);
+}
+
+.sai-modal-result-textarea {
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border: 1.5px solid var(--sai-border);
+  border-radius: var(--sai-radius-sm);
+  background: var(--sai-bg);
+  color: var(--sai-text);
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 260px;
+  resize: vertical;
+  white-space: pre-wrap;
+  outline: none;
+}
+
+.sai-modal-result-textarea:focus {
+  border-color: var(--sai-accent);
+  box-shadow: 0 0 0 3px rgba(74, 127, 212, 0.12);
+}
